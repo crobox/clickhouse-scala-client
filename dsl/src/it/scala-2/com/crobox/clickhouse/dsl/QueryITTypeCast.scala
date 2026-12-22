@@ -1,6 +1,9 @@
 package com.crobox.clickhouse.dsl
 
 import com.crobox.clickhouse.DslITSpec
+
+import scala.language.existentials
+
 class QueryITTypeCast extends DslITSpec {
 
   // This test uses extension methods removed in Scala 3. Hence only making it available for Scala 2

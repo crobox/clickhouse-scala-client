@@ -133,8 +133,7 @@ trait Magnets {
 
   implicit def InFuncRHMagnetFromIterable[T: QueryValue](s: Iterable[T]): InFuncRHMagnet =
     new InFuncRHMagnet {
-      val qvT                               = implicitly[QueryValue[T]]
-      val sConsts: Seq[ConstOrColMagnet[T]] = s.map(col => constOrColMagnetFromConst(col)(qvT)).toSeq
+      val sConsts: Seq[ConstOrColMagnet[T]] = s.map(col => constOrColMagnetFromConst(col)).toSeq
 
       override val column: Tuple              = tuple(sConsts: _*)
       override val isEmptyCollection: Boolean = column.coln.isEmpty
@@ -165,8 +164,9 @@ trait Magnets {
 
   implicit def arrayColMagnetFromIterableConst[T: QueryValue](s: scala.Iterable[T]): ArrayColMagnet[scala.Iterable[T]] =
     new ArrayColMagnet[scala.Iterable[T]] with MagnetEquality {
-      val qvForIterable   = QueryValueFormats.queryValueToSeq(implicitly[QueryValue[T]])
-      override val column = Const(s)(qvForIterable)
+      implicit val qvForIterable: QueryValue[scala.Iterable[T]] =
+        QueryValueFormats.queryValueToSeq(implicitly[QueryValue[T]])
+      override val column = Const(s)
     }
 
   implicit def arrayColMagnetFromIterableCol[C](s: TableColumn[scala.Iterable[C]]): ArrayColMagnet[scala.Iterable[C]] =
