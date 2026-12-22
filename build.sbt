@@ -25,7 +25,7 @@ lazy val root = (project in file("."))
         // sbt-ci-release publishes with no version scheme otherwise, and warns on every task that reads it.
         versionScheme      := Some("early-semver"),
         scalaVersion       := "2.13.18",
-        crossScalaVersions := List("2.13.18", "3.3.9"),
+        crossScalaVersions := List("2.13.18", "3.9.0"),
         javacOptions ++= Seq("-g", "-Xlint:unchecked", "-Xlint:deprecation", "-source", "11", "-target", "11"),
         scalacOptions ++= Seq(
           "-unchecked",
@@ -51,7 +51,7 @@ lazy val client: Project = (project in file("client"))
       "org.apache.pekko"           %% "pekko-actor"   % PekkoVersion,
       "org.apache.pekko"           %% "pekko-stream"  % PekkoVersion,
       "org.apache.pekko"           %% "pekko-http"    % PekkoHttpVersion,
-      "com.typesafe.scala-logging" %% "scala-logging" % "3.9.6",
+      "com.typesafe.scala-logging" %% "scala-logging" % "4.0.0",
       "com.typesafe"                % "config"        % "1.4.10"
     ) ++ Seq("org.apache.pekko" %% "pekko-testkit" % PekkoVersion % Test) ++ Build.testDependencies.map(_ % Test)
   )

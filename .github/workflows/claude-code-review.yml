@@ -58,7 +58,7 @@ jobs:
             PR NUMBER: ${{ github.event.pull_request.number }}
 
             Review this pull request. This is a published Scala library (client, dsl and testkit are all on Maven
-            Central), cross-built for Scala 2.13 and 3.3, that generates ClickHouse SQL.
+            Central), cross-built for Scala 2.13 and 3.9, that generates ClickHouse SQL.
 
             General concerns: code quality, bugs, security, performance.
 
@@ -75,7 +75,7 @@ jobs:
               been added here that ClickHouse does not have, and combinators do not apply uniformly -- the -Map
               aggregate combinator exists for sum/min/max only, for instance.
             - Generated SQL has to be valid on every version in the CI matrix, not just the newest.
-            - Both Scala versions must compile. Watch for constructs that only work on one of 2.13 or 3.3.
+            - Both Scala versions must compile. Watch for constructs that only work on one of 2.13 or 3.9.
             - This library is published, so flag source- or binary-breaking changes explicitly and say which release
               line they belong in: removing a method, removing an abstract member from a public trait, or changing an
               inferred type parameter are all breaking even when nothing in this repo fails.
