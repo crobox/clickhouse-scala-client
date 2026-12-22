@@ -27,7 +27,14 @@ lazy val root = (project in file("."))
         scalaVersion       := "2.13.18",
         crossScalaVersions := List("2.13.18", "3.3.9"),
         javacOptions ++= Seq("-g", "-Xlint:unchecked", "-Xlint:deprecation", "-source", "11", "-target", "11"),
-        scalacOptions ++= Seq("-unchecked", "-deprecation", "-feature", "-language:_", "-encoding", "UTF-8")
+        scalacOptions ++= Seq(
+          "-unchecked",
+          "-deprecation",
+          "-feature",
+          "-language:implicitConversions,postfixOps",
+          "-encoding",
+          "UTF-8"
+        )
       )
     ),
     name := "clickhouse"
