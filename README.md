@@ -23,6 +23,9 @@ Scala versions:
 
 Tested against the last three ClickHouse LTS releases: 25.3, 25.8 and 26.3.
 
+Requires Java 17 or newer and Pekko 2.x. Pekko 1.x and 2.x are not binary compatible, so an application still on Pekko 1.x
+should stay on `clickhouse-scala-client` 2.x; Pekko 2 support starts with `clickhouse-scala-client` 3.0.
+
 Artifacts (Maven Central):
 - https://mvnrepository.com/artifact/com.crobox.clickhouse/client_2.13
 - https://mvnrepository.com/artifact/com.crobox.clickhouse/client_3
