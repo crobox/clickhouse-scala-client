@@ -17,7 +17,6 @@ import org.scalatest.concurrent.Eventually
 
 import scala.concurrent.Future
 import scala.concurrent.duration._
-import scala.language.postfixOps
 
 class ConnectionManagerActorTest extends ClickhouseClientAsyncSpec with Eventually {
   private val host1 = ClickhouseHostBuilder
@@ -87,7 +86,7 @@ class ConnectionManagerActorTest extends ClickhouseClientAsyncSpec with Eventual
     uris(uri)._1.offer(Alive(uri))
     manager ! Connections(Set(uri))
     Future {
-      client.expectMsg(1 second, uri)
+      client.expectMsg(1.second, uri)
       succeed
     }
   }
@@ -111,7 +110,7 @@ class ConnectionManagerActorTest extends ClickhouseClientAsyncSpec with Eventual
       )
     manager.tell(GetConnection(), client.ref)
     Future {
-      client.expectMsg(1 second, ClickhouseHostBuilder.toHost(host, Some(8123)))
+      client.expectMsg(1.second, ClickhouseHostBuilder.toHost(host, Some(8123)))
       succeed
     }
   }

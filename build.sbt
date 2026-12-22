@@ -31,7 +31,6 @@ lazy val root = (project in file("."))
           "-unchecked",
           "-deprecation",
           "-feature",
-          "-language:implicitConversions,postfixOps",
           "-encoding",
           "UTF-8"
         )
