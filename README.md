@@ -19,7 +19,7 @@ Features:
 
 Scala versions:
 - 2.13
-- 3.3
+- 3.9 (LTS) or newer
 
 Tested against the last three ClickHouse LTS releases: 25.3, 25.8 and 26.3.
 
